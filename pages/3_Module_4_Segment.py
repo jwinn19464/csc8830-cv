@@ -32,10 +32,10 @@ with t_rgb:
             if len(p) == 2:
                 (x0, y0), (x1, y1) = p
                 box = (min(x0, x1), min(y0, y1), abs(x1 - x0), abs(y1 - y0))
-        lo = st.slider("Low threshold", 1.0, 6.0, 2.5, 0.1)
-        hi = st.slider("High threshold", 2.0, 10.0, 5.0, 0.1)
+        method = st.radio("Method", ["graphcut", "histogram"], horizontal=True,
+                          format_func={"graphcut": "Graph cut (best)", "histogram": "Colour histogram (simplest)"}.get)
         with st.spinner("Segmenting..."):
-            mask, d = segment_rgb(img, box, lo, hi)
+            mask, d = segment_rgb(img, box, method)
         ss["m4_img"], ss["m4_mask"], ss["m4_box"] = img, mask, box
         show(overlay(img, mask), "boundary")
         steps(d)
@@ -59,12 +59,14 @@ with t_sam:
     if mask is None:
         st.info("Run the segmentation tab first.")
     else:
-        box = ss.get("m4_box")
-        if box is not None and which == "RGB result":
-            x, y, w, h = [int(v) for v in box]
-            st.code(f"box = np.array([{x}, {y}, {x + w}, {y + h}])  # give SAM2 the same box", language="python")
-        st.markdown("Run SAM2 in Colab with the snippet in `module4/metrics.py`, then upload its mask "
-                    "(on the same image, at the size shown).")
+        box = ss.get("m4_box") if which == "RGB result" else None
+        if box is None:  # no box drawn: prompt SAM2 with the box around our own result
+            box = cv2.boundingRect(mask)
+        x, y, w, h = [int(v) for v in box]
+        st.markdown("Run SAM2 in Colab with the snippet in `module4/metrics.py` on **this same image** "
+                    "(download it below so the size matches), with this box prompt, then upload its mask.")
+        st.code(f"box = np.array([{x}, {y}, {x + w}, {y + h}])", language="python")
+        st.download_button("Download the image SAM2 should use", png_bytes(img), "sam2_input.png")
         st.caption(f"Image size here: {mask.shape[1]}×{mask.shape[0]}")
         up = st.file_uploader("SAM2 mask (PNG)", type=["png"], key="m4sam")
         if up is not None:

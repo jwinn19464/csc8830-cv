@@ -41,8 +41,9 @@ def _person_scene():
 
 def test_segment_rgb():
     img, gt = _person_scene()
-    mask, _ = segment_rgb(img)
-    assert mcompare(mask, gt)["IoU"] > 0.9
+    for method in ("graphcut", "histogram"):
+        mask, _ = segment_rgb(img, None, method)
+        assert mcompare(mask, gt)["IoU"] > 0.9, method
 
 
 def test_segment_thermal():

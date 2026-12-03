@@ -1,13 +1,14 @@
 """Module 4 - compare a classical mask with a SAM2 mask.
 
-SAM2 runs separately (GPU Colab). Give it the same box you gave the classical method,
-then export its mask as a PNG:
+SAM2 is deep learning, so it is only the yardstick here and runs separately (Colab, GPU runtime).
+Use the image downloaded from the "vs SAM2" tab (same size as ours) and the box the tab prints,
+then export SAM2's mask as a PNG and upload it back to the tab:
 
-    # Colab:  !pip install -q sam2
+    # Colab:  !pip install -q git+https://github.com/facebookresearch/sam2.git
     from sam2.sam2_image_predictor import SAM2ImagePredictor
     import numpy as np, cv2
     p = SAM2ImagePredictor.from_pretrained("facebook/sam2-hiera-large")
-    img = cv2.imread("person.jpg")[:, :, ::-1]
+    img = cv2.imread("sam2_input.png")[:, :, ::-1]
     p.set_image(img)
     masks, scores, _ = p.predict(box=np.array([x0, y0, x1, y1]), multimask_output=False)
     cv2.imwrite("sam2_mask.png", (masks[0] > 0).astype("uint8") * 255)
