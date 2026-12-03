@@ -60,32 +60,3 @@ app from GitHub** → this repository, branch `main`, main file `app.py`. The fi
 Apps on the free tier go to sleep after several days without visitors. The first visit after that
 shows a "wake up" button and takes about a minute.
 
-## Link it from Jenifer's World
-
-1. Sign in to your site's editor (click your name 5 times).
-2. **Settings → Live app links**:
-   - `portal` → `https://jenifer-cv-work.streamlit.app`
-   - `fridge` → `https://jenifer-cv-work.streamlit.app/Fridge_Oracle`
-3. Save. Every Prism module's **Live app** tab now opens the course app, and Fridge Oracle's opens
-   the project page. The site adds `?embed=true` to Streamlit links by itself, which hides
-   Streamlit's menu so the app fits inside the site.
-
-To give a module its own page: in Settings → Live app links, type a new key such as `module3`,
-tap **Add**, and set it to `https://jenifer-cv-work.streamlit.app/Module_3_Blur`. Then open that
-memory's editor and set **Live app key** to `module3`. Page addresses are `Module_2_Measure`,
-`Module_3_Blur`, `Module_4_Segment`, `Module_6_Motion`, `Module_7_Stereo` and `Fridge_Oracle`.
-
-Fridge Oracle is unlisted on the site right now. Switch it to Public in the editor when you're
-ready to show it.
-
-## Tips for good results
-
-- **Calibration**: 15–25 sharp photos of a flat checkerboard at different angles, 1× camera,
-  the same orientation you'll measure with.
-- **Measuring**: face the object squarely and measure the distance to the lens.
-- **Flow clips**: one where the camera moves (walk forward, pan) and one where the camera is still
-  and something moves.
-- **Structure from motion**: a textured flat object (poster, cereal box face), angles under ~30°.
-- **Stereo**: tape two phones to a ruler, or slide one phone along a table edge by a measured
-  distance. Textured scenes match best; blank walls don't.
-- **Fridge sweep**: move slowly, 10–30 s, labels facing the camera, good light.
