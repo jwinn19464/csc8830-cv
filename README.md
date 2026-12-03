@@ -1,5 +1,8 @@
 # CSc 8830 Computer Vision
 
+**Live app: https://jenifer-cv-work.streamlit.app**
+**Repository: https://github.com/jwinn19464/csc8830-cv**
+
 One Streamlit web app that runs every module assignment and the final project. Each page works
 on a phone: upload buttons open the camera or photo library, and you tap on images to place points.
 
@@ -44,22 +47,15 @@ streamlit run app.py
 Date reading in Fridge Oracle needs Tesseract (`brew install tesseract`, or `sudo apt install tesseract-ocr`).
 Without it, you type the dates in the Inventory tab.
 
-## Deploy it (free) so it works on your phone
+## The live app
 
-1. **Make a new GitHub repository** called `csc8830-cv` (public; keep it separate from your
-   `jwinn19464.github.io` site repository). On a phone: github.com in the browser → **+** → New
-   repository. Tick "Add a README file" so it isn't empty.
-2. **Upload the files**: unzip `csc8830-cv.zip`, then in the new repository choose
-   **Add file → Upload files** and drag in everything *inside* the `csc8830-cv` folder, keeping
-   the folders (`pages/`, `module2/`, ...). The hidden `.streamlit` folder is optional; it
-   only sets the dark theme. On iPhone, upload from the Files app with the browser in desktop
-   mode, or do this step on a computer.
-3. **Deploy on Streamlit Community Cloud**: go to share.streamlit.io, sign in with GitHub, choose
-   **Create app → Deploy a public app from GitHub**, pick `jwinn19464/csc8830-cv`, branch `main`,
-   main file `app.py`, and pick a custom URL such as `jenifer-cv`. Deploying takes a few minutes
-   the first time (it installs `requirements.txt` and Tesseract from `packages.txt`).
-4. **Open it on your phone**: `https://jenifer-cv.streamlit.app` (or the URL you chose). Add it
-   to your home screen from the Share menu so it opens like an app.
+The app is live at **https://jenifer-cv-work.streamlit.app** and deploys straight from this
+repository: pushing to `main` redeploys it within a minute or two. Add it to your phone's home
+screen from the Share menu so it opens like an app rather than a browser tab.
+
+To deploy a fresh copy: share.streamlit.io → sign in with GitHub → **Create app → Deploy a public
+app from GitHub** → this repository, branch `main`, main file `app.py`. The first build installs
+`requirements.txt` and Tesseract from `packages.txt` and takes a few minutes.
 
 Apps on the free tier go to sleep after several days without visitors. The first visit after that
 shows a "wake up" button and takes about a minute.
@@ -68,14 +64,14 @@ shows a "wake up" button and takes about a minute.
 
 1. Sign in to your site's editor (click your name 5 times).
 2. **Settings → Live app links**:
-   - `portal` → `https://jenifer-cv.streamlit.app`
-   - `fridge` → `https://jenifer-cv.streamlit.app/Fridge_Oracle`
+   - `portal` → `https://jenifer-cv-work.streamlit.app`
+   - `fridge` → `https://jenifer-cv-work.streamlit.app/Fridge_Oracle`
 3. Save. Every Prism module's **Live app** tab now opens the course app, and Fridge Oracle's opens
    the project page. The site adds `?embed=true` to Streamlit links by itself, which hides
    Streamlit's menu so the app fits inside the site.
 
 To give a module its own page: in Settings → Live app links, type a new key such as `module3`,
-tap **Add**, and set it to `https://jenifer-cv.streamlit.app/Module_3_Blur`. Then open that
+tap **Add**, and set it to `https://jenifer-cv-work.streamlit.app/Module_3_Blur`. Then open that
 memory's editor and set **Live app key** to `module3`. Page addresses are `Module_2_Measure`,
 `Module_3_Blur`, `Module_4_Segment`, `Module_6_Motion`, `Module_7_Stereo` and `Fridge_Oracle`.
 
